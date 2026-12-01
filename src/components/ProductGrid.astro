@@ -1,20 +1,27 @@
 ---
 import { type ProdutoEmDestaque, plataformaConfig } from "@/data/products";
 
+/**
+ * Card de destaque da home: sempre com análise interna e link de afiliado,
+ * sem nota numérica ou estrelas (a curadoria não publica nota inventada).
+ */
+interface ProdutoDestaque extends ProdutoEmDestaque {
+  /** Link interno para a análise do produto */
+  linkAnalise: string;
+  /** Texto alternativo descritivo da imagem */
+  alt: string;
+  /** Dimensões intrínsecas da imagem (evita CLS) */
+  largura: number;
+  altura: number;
+}
+
 interface Props {
   titulo: string;
   subtitulo?: string;
-  produtos: ProdutoEmDestaque[];
+  produtos: ProdutoDestaque[];
 }
 
 const { titulo, subtitulo, produtos } = Astro.props;
-
-const renderStars = (rating: number) => {
-  const full = Math.floor(rating);
-  const half = rating % 1 >= 0.5 ? 1 : 0;
-  const empty = 5 - full - half;
-  return { full, half, empty };
-};
 ---
 
 <section id="curadoria" class="product-grid-section outer">
@@ -27,16 +34,15 @@ const renderStars = (rating: number) => {
     <div class="product-grid">
       {produtos.map((produto) => {
         const config = plataformaConfig[produto.plataforma];
-        const stars = renderStars(produto.avaliacao);
         return (
           <article class="product-card">
             <div class="product-image-wrapper">
               <img
                 src={produto.imagem}
-                alt={produto.nome}
+                alt={produto.alt}
                 class="product-image"
-                width="600"
-                height="450"
+                width={produto.largura}
+                height={produto.altura}
                 loading="lazy"
                 decoding="async"
               />
@@ -45,36 +51,19 @@ const renderStars = (rating: number) => {
             <div class="product-body">
               <h3 class="product-name">{produto.nome}</h3>
               <p class="product-highlight">{produto.destaque}</p>
-              {produto.avaliacao != null && (
-                <div class="product-rating">
-                  <div class="stars" aria-label={`${produto.avaliacao} de 5 estrelas`}>
-                    {Array.from({ length: stars.full }).map(() => (
-                      <svg class="star filled" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                      </svg>
-                    ))}
-                    {Array.from({ length: stars.half }).map(() => (
-                      <svg class="star half" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                      </svg>
-                    ))}
-                    {Array.from({ length: stars.empty }).map(() => (
-                      <svg class="star empty" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                      </svg>
-                    ))}
-                  </div>
-                  <span class="rating-text">{produto.avaliacao.toFixed(1)}</span>
-                </div>
-              )}
-              <a
-                href={produto.linkAfiliado}
-                class={`affiliate-btn ${config.class}`}
-                target="_blank"
-                rel="sponsored nofollow noopener"
-              >
-                {config.label}
-              </a>
+              <div class="product-actions">
+                <a href={produto.linkAnalise} class="analysis-link">
+                  Ver análise
+                </a>
+                <a
+                  href={produto.linkAfiliado}
+                  class={`affiliate-btn ${config.class}`}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
+                >
+                  {config.label}
+                </a>
+              </div>
             </div>
           </article>
         );
@@ -190,40 +179,36 @@ const renderStars = (rating: number) => {
     line-height: 1.5;
   }
 
-  .product-rating {
+  .product-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
   }
 
-  .stars {
-    display: flex;
-    gap: 0.1rem;
-  }
-
-  .star {
-    width: 0.9rem;
-    height: 0.9rem;
-  }
-
-  .star.filled {
-    color: #f59e0b;
-  }
-
-  .star.half {
-    color: #f59e0b;
-    opacity: 0.5;
-  }
-
-  .star.empty {
-    color: var(--border);
-  }
-
-  .rating-text {
+  .analysis-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1rem;
     font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--muted-foreground);
+    font-weight: 600;
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .analysis-link:hover,
+  .analysis-link:focus-visible {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    color: var(--accent);
+    text-decoration: underline;
   }
 
   .affiliate-btn {
@@ -231,7 +216,6 @@ const renderStars = (rating: number) => {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    margin-top: auto;
     padding: 0.75rem 1rem;
     font: inherit;
     font-size: 0.8125rem;

@@ -1,8 +1,24 @@
 ---
 import { type ProdutoTopPick, plataformaConfig } from "@/data/products";
 
+/**
+ * Destaque principal da home: produto real com CTA de afiliado e link
+ * interno para a análise. Sem estrelas nem nota numérica.
+ */
+interface TopPickProduto extends ProdutoTopPick {
+  /** Link interno para a análise do produto */
+  linkAnalise: string;
+  /** Texto do link interno */
+  linkAnaliseTexto: string;
+  /** Texto alternativo descritivo da imagem */
+  alt: string;
+  /** Dimensões intrínsecas da imagem (evita CLS) */
+  largura: number;
+  altura: number;
+}
+
 interface Props {
-  produto: ProdutoTopPick;
+  produto: TopPickProduto;
 }
 
 const { produto } = Astro.props;
@@ -24,10 +40,10 @@ const config = plataformaConfig[produto.plataforma];
         <div class="top-pick-image-wrapper">
           <img
             src={produto.imagem}
-            alt={produto.nome}
+            alt={produto.alt}
             class="top-pick-image"
-            width="800"
-            height="600"
+            width={produto.largura}
+            height={produto.altura}
             loading="lazy"
             decoding="async"
           />
@@ -49,14 +65,19 @@ const config = plataformaConfig[produto.plataforma];
             ))}
           </ul>
 
-          <a
-            href={produto.linkAfiliado}
-            class={`affiliate-btn-top ${config.class}`}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-          >
-            {config.label}
-          </a>
+          <div class="top-pick-actions">
+            <a
+              href={produto.linkAfiliado}
+              class={`affiliate-btn-top ${config.class}`}
+              target="_blank"
+              rel="sponsored nofollow noopener"
+            >
+              {config.label}
+            </a>
+            <a href={produto.linkAnalise} class="analysis-link">
+              {produto.linkAnaliseTexto}
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -189,12 +210,42 @@ const config = plataformaConfig[produto.plataforma];
     margin-top: 0.15rem;
   }
 
+  .top-pick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .analysis-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .analysis-link:hover,
+  .analysis-link:focus-visible {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
   .affiliate-btn-top {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 0.85rem 1.75rem;
-    margin-top: 0.5rem;
     font: inherit;
     font-size: 0.9rem;
     font-weight: 600;
