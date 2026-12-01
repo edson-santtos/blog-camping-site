@@ -8,57 +8,93 @@ const socialIconByLabel = {
   RSS: "rss",
 } as const;
 
-const socials = siteConfig.socials.map((item) => ({
-  ...item,
-  icon: socialIconByLabel[item.label as keyof typeof socialIconByLabel] ?? "link-45deg",
-}));
+const socials = siteConfig.socials
+  .filter((item) => item.label !== "RSS")
+  .map((item) => ({
+    ...item,
+    icon: socialIconByLabel[item.label as keyof typeof socialIconByLabel] ?? "link-45deg",
+  }));
 const currentYear = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="site-footer-inner">
-    <div class="footer-top">
-      <a href="/" class="footer-logo">
-        <img
-          src="/images/logo-diario-de-mochileiro.png"
-          alt="Diário de Mochileiro"
-          class="footer-logo-img"
-        />
-      </a>
+    <div class="footer-columns">
+      <div class="footer-col footer-brand">
+        <a href="/" class="footer-logo">
+          <img
+            src="/images/logo-diario-de-mochileiro.png"
+            alt="Diário de Mochileiro"
+            class="footer-logo-img"
+          />
+        </a>
+        <p class="footer-tagline">
+          Análises, comparativos e experiências de compradores.
+        </p>
+        <ul class="footer-social">
+          {
+            socials.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="footer-social-btn"
+                  aria-label={`${siteConfig.name} no ${item.label}`}
+                  rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+                >
+                  <LocalIcon name={item.icon} className="h-[0.9rem] w-[0.9rem]" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
 
-      <ul class="footer-social">
-        {
-          socials.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class="footer-social-btn"
-                aria-label={item.label === "RSS" ? "Feed RSS" : `${siteConfig.name} no ${item.label}`}
-                rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-              >
-                <LocalIcon name={item.icon} className="h-[0.9rem] w-[0.9rem]" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <nav class="footer-col" aria-label="Categorias">
+        <h2 class="footer-col-title">Categorias</h2>
+        <ul class="footer-links">
+          <li><a href="/category/barracas/">Barracas</a></li>
+          <li><a href="/category/cozinha-de-camping/">Cozinha de Camping</a></li>
+          <li><a href="/category/dormir/">Dormir</a></li>
+          <li><a href="/category/mochilas-e-transporte/">Mochilas e Transporte</a></li>
+          <li><a href="/category/energia-e-iluminacao/">Energia e Iluminação</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="O site">
+        <h2 class="footer-col-title">O site</h2>
+        <ul class="footer-links">
+          <li><a href="/quem-somos/">Quem Somos</a></li>
+          <li><a href="/contato/">Contato</a></li>
+          <li><a href="/posts/">Blog</a></li>
+          <li><a href="/search/">Buscar</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Comparativos em destaque">
+        <h2 class="footer-col-title">Comparativos em destaque</h2>
+        <ul class="footer-links">
+          <li><a href="/post/melhores-barracas-de-camping/">7 Melhores Barracas de Camping</a></li>
+          <li><a href="/post/melhores-geladeiras-portateis/">5 Melhores Geladeiras Portáteis</a></li>
+          <li><a href="/post/melhores-barracas-para-motocamping/">5 Melhores Barracas para Motocamping</a></li>
+          <li><a href="/post/barracas-joyfox-vale-a-pena/">6 Melhores Barracas Joyfox</a></li>
+          <li><a href="/post/quechua-mh100-3p-vale-a-pena/">Quechua MH100 3P: cinza ou Fresh & Black</a></li>
+        </ul>
+      </nav>
     </div>
 
-    <nav class="footer-nav" aria-label="Navegação do rodapé">
-      {
-        footerNavigation.map((item, index) => (
-          <a
-            href={item.href}
-            class="footer-nav-link"
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
-
     <div class="footer-bottom">
-      <p class="footer-copy">&copy; {currentYear} {siteConfig.name}. Todos os direitos reservados.</p>
+      <p class="footer-disclosure">
+        Podemos receber comissão por compras feitas pelos nossos links, sem custo adicional para você.
+      </p>
+      <div class="footer-legal">
+        <p class="footer-copy">&copy; {currentYear} {siteConfig.name}. Todos os direitos reservados.</p>
+        <ul class="footer-legal-links">
+          <li><a href="/politica-de-privacidade/">Política de Privacidade</a></li>
+          <li><a href="/termos-de-uso/">Termos de Uso</a></li>
+          <li><a href="/divulgacao-de-afiliados/">Divulgação de Afiliados</a></li>
+          <li><a href="/rss/">RSS</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </footer>
@@ -75,19 +111,23 @@ const currentYear = new Date().getFullYear();
     padding: 2.5rem var(--gutter);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
+    gap: 2rem;
   }
 
-  .footer-top {
+  .footer-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-col {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .footer-logo {
-    display: flex;
+    display: inline-flex;
     text-decoration: none;
   }
 
@@ -95,6 +135,13 @@ const currentYear = new Date().getFullYear();
     width: 180px;
     height: auto;
     max-width: 100%;
+  }
+
+  .footer-tagline {
+    margin: 0;
+    max-width: 28ch;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
   }
 
   .footer-social {
@@ -127,40 +174,92 @@ const currentYear = new Date().getFullYear();
     transform: translateY(-1px);
   }
 
-  .footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem 1.5rem;
+  .footer-col-title {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
   }
 
-  .footer-nav-link {
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-links a {
+    font-size: 0.875rem;
+    color: var(--foreground);
     text-decoration: none;
-    color: var(--muted-foreground);
     transition: color var(--duration-fast) var(--ease-out);
   }
 
-  .footer-nav-link:hover,
-  .footer-nav-link:focus-visible {
-    color: var(--foreground);
+  .footer-links a:hover,
+  .footer-links a:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
   }
 
   .footer-bottom {
-    padding-top: 1rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--border);
-    width: 100%;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-disclosure {
+    margin: 0;
+    font-size: 0.7rem;
+    color: var(--muted-foreground);
+  }
+
+  .footer-legal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   .footer-copy {
     margin: 0;
     font-size: 0.7rem;
     color: var(--muted-foreground);
+  }
+
+  .footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-legal-links a {
+    font-size: 0.7rem;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .footer-legal-links a:hover,
+  .footer-legal-links a:focus-visible {
+    color: var(--foreground);
+    text-decoration: underline;
+  }
+
+  @media (min-width: 640px) {
+    .footer-legal {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
   }
 
   @media (min-width: 768px) {
@@ -170,6 +269,11 @@ const currentYear = new Date().getFullYear();
 
     .footer-logo-img {
       width: 200px;
+    }
+
+    .footer-columns {
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 2.5rem;
     }
   }
 </style>

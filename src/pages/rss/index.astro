@@ -1,0 +1,60 @@
+---
+import { getCollection } from "astro:content";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatDate, postHref, visiblePosts } from "@/lib/posts";
+
+const pageTitle = "Feed RSS";
+const pageDescription =
+  "Acompanhe os novos artigos do Diário de Mochileiro no seu leitor de feeds";
+
+const feedUrl = "https://diariodemochileiro.com.br/rss.xml";
+const latestPosts = visiblePosts(await getCollection("posts")).slice(0, 10);
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <SiteHeader />
+  <main id="content" class="outer">
+    <div class="canvas">
+      <header class="pagehead">
+        <p class="eyebrow">RSS</p>
+        <h1 class="pagehead-title">Feed RSS</h1>
+        <p class="pagehead-description">
+          {pageDescription}
+        </p>
+      </header>
+
+      <div class="prose">
+        <h2>Acompanhe o Diário de Mochileiro no seu leitor de feeds</h2>
+
+        <p>
+          O feed RSS lista automaticamente cada comparativo e guia novo que publicamos. Copie o
+          endereço abaixo e cole no seu leitor favorito (Feedly, Inoreader, NetNewsWire ou
+          similar):
+        </p>
+
+        <p>
+          <a href={feedUrl}>{feedUrl}</a>
+        </p>
+
+        <h2>Últimos publicados</h2>
+
+        <ul>
+          {
+            latestPosts.map((post) => (
+              <li>
+                <a href={postHref(post)}>{post.data.title}</a> — <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "long")}</time>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p>
+          <a href="/">Voltar para a página inicial</a>
+        </p>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>
