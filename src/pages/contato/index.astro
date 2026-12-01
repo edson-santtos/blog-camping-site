@@ -1,0 +1,69 @@
+---
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const pageTitle = "Contato";
+const pageDescription = "Entre em contato com a equipe do Diário de Mochileiro";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <SiteHeader />
+  <main id="content" class="outer">
+    <div class="canvas">
+      <header class="pagehead">
+        <p class="eyebrow">Contato</p>
+        <h1 class="pagehead-title">Contato</h1>
+        <p class="pagehead-description">
+          {pageDescription}
+        </p>
+      </header>
+
+      <div class="prose">
+        <h2>Fale com a equipe</h2>
+
+        <p>
+          Tem alguma dúvida, sugestão, parceria ou encontrou um erro em nossos artigos? Preencha o
+          formulário abaixo: respondemos em até 48 horas úteis.
+        </p>
+
+        <form action="https://formsubmit.co/edson.rj76@gmail.com" method="POST" style="max-width:36rem; margin:2rem 0; display:grid; gap:1.25rem">
+          <input type="hidden" name="_subject" value="Novo contato pelo site Diário de Mochileiro">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://diariodemochileiro.com.br/contato/obrigado/">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <div>
+            <label for="nome" style="display:block; margin-bottom:.4rem; font-weight:600">Nome *</label>
+            <input type="text" id="nome" name="nome" required style="width:100%; padding:.7rem .8rem; border:1px solid var(--border); border-radius:8px; background:var(--background); color:var(--foreground); font:inherit">
+          </div>
+          <div>
+            <label for="email" style="display:block; margin-bottom:.4rem; font-weight:600">E-mail *</label>
+            <input type="email" id="email" name="email" required style="width:100%; padding:.7rem .8rem; border:1px solid var(--border); border-radius:8px; background:var(--background); color:var(--foreground); font:inherit">
+          </div>
+          <div>
+            <label for="assunto" style="display:block; margin-bottom:.4rem; font-weight:600">Assunto *</label>
+            <input type="text" id="assunto" name="assunto" required style="width:100%; padding:.7rem .8rem; border:1px solid var(--border); border-radius:8px; background:var(--background); color:var(--foreground); font:inherit">
+          </div>
+          <div>
+            <label for="mensagem" style="display:block; margin-bottom:.4rem; font-weight:600">Mensagem *</label>
+            <textarea id="mensagem" name="mensagem" rows="6" required style="width:100%; padding:.7rem .8rem; border:1px solid var(--border); border-radius:8px; background:var(--background); color:var(--foreground); font:inherit; resize:vertical"></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn-afiliado" style="cursor:pointer">Enviar mensagem</button>
+          </div>
+        </form>
+
+        <h2>Como funciona</h2>
+
+        <p>
+          Sua mensagem chega direto para a equipe por e-mail. Não publicamos seu endereço nem
+          compartilhamos seus dados com terceiros — eles são usados apenas para responder você.
+          Para saber como analisamos os equipamentos, visite a página
+          <a href="/quem-somos/">Quem Somos</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

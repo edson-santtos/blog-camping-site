@@ -1,0 +1,51 @@
+---
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const pageTitle = "Mensagem enviada";
+const pageDescription = "Sua mensagem foi enviada com sucesso";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <SiteHeader />
+  <main id="content" class="outer">
+    <div class="canvas">
+      <header class="pagehead">
+        <p class="eyebrow">Contato</p>
+        <h1 class="pagehead-title">Mensagem enviada</h1>
+        <p class="pagehead-description">
+          {pageDescription}
+        </p>
+      </header>
+
+      <div class="prose">
+        <h2>Mensagem enviada!</h2>
+
+        <p>
+          Recebemos seu contato e responderemos em até 48 horas úteis no e-mail que você informou.
+          Se não receber resposta nesse prazo, confira sua caixa de spam.
+        </p>
+
+        <p>Enquanto isso, aproveite para explorar o site:</p>
+
+        <ul>
+          <li>
+            <a href="/quem-somos/">Quem Somos: nossa metodologia de curadoria</a>
+          </li>
+          <li>
+            <a href="/post/melhores-barracas-de-camping/">Comparativo de barracas de camping</a>
+          </li>
+          <li>
+            <a href="/post/quechua-mh100-3p-vale-a-pena/">Barraca Quechua MH100: cinza ou Fresh & Black?</a>
+          </li>
+        </ul>
+
+        <p>
+          <a href="/">Voltar para a página inicial</a>
+        </p>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>
