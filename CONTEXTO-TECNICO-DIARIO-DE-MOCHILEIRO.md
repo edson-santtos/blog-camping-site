@@ -1276,7 +1276,7 @@ Este documento tem aproximadamente 800 linhas.
 
 Nenhuma credencial, token ou chave de API foi encontrada nos arquivos analisados.
 
-- `siteConfig.email`: `contato@diariodemochileiro.com.br` (email público)
+- `siteConfig.email`: `edson.rj76@gmail.com` (email público)
 - `siteConfig.siteUrl`: `https://diariodemochileiro.com.br` (URL pública)
 - Links de afiliado: URLs encurtadas Mercado Livre (públicas)
 

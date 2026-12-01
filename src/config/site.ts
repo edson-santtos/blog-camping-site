@@ -6,7 +6,7 @@ export const siteConfig = {
     "Pesquisamos especificações, avaliações e experiências de quem já comprou para ajudar você a escolher barracas, mochilas, fogareiros e outros equipamentos para camping e mochilão.",
   siteUrl: "https://diariodemochileiro.com.br",
   authorName: "Diário de Mochileiro",
-  email: "contato@diariodemochileiro.com.br",
+  email: "edson.rj76@gmail.com",
   language: "pt-BR",
   dateLocale: "pt-BR",
   locale: "pt_BR",
