@@ -33,6 +33,20 @@ interface Props {
 const { category, allPosts } = Astro.props;
 const posts = getPostsByCategory(allPosts, category);
 const description = categoryDescriptions[category];
+
+/**
+ * Parágrafo introdutório de cada prateleira, escolhido pelo slug.
+ * Mantido em HTML porque os textos citam links internos para os artigos.
+ */
+const introsPorSlug: Record<string, string> = {
+  barracas: `Barraca é o equipamento onde mais se erra na primeira compra: capacidade anunciada não é espaço real, e coluna d'água de ficha não é garantia de noite seca. Nesta categoria reunimos comparativos com relatos de compradores reais — da trekking solo à barraca de família — separando dado de anúncio de experiência de uso. Comece pelo <a href="/post/melhores-barracas-de-camping/">comparativo geral de 7 barracas</a>, passe pelo <a href="/post/melhores-barracas-para-motocamping/">guia de motocamping</a> se a viagem for de moto, e veja os comparativos de marca (<a href="/post/barracas-joyfox-vale-a-pena/">Joyfox</a> e <a href="/post/quechua-mh100-3p-vale-a-pena/">Quechua MH100</a>) antes de fechar o carrinho.`,
+  "cozinha-de-camping": `Cozinha de camping decide se a viagem come bem ou come mal: geladeira que não gela, fogareiro que tomba panela e café que esfria na hora errada. Aqui reunimos o <a href="/post/melhores-geladeiras-portateis/">comparativo de geladeiras portáteis</a> (compressor × termoelétrica, litros e energia) e, em produção, os guias de fogareiro e kit de cozinha. A regra da casa: especificação de anúncio separada de relato de uso, e limite declarado quando o dado não existe.`,
+  dormir: `Dormir bem é metade da aventura: isolante errado transforma noite de serra em madrugada de frio, e saco de dormir superdimensionado vira peso morto na mochila. Esta categoria está em produção e vai reunir comparativos de isolantes (inflável × EVA, com a régua de R-Value) e sacos de dormir por temperatura de conforto. Enquanto isso, o <a href="/#guia-rapido">guia rápido da página inicial</a> explica R-Value e volume de mochila em dois minutos.`,
+  "mochilas-e-transporte": `Mochila e transporte definem quanto da sua aventura cabe nas costas ou no baú: volume em litros, ajuste de torso e barrigueira importam mais que marca. Esta categoria está em produção e vai reunir reviews de mochilas de trekking e guias de carga para moto e carro. Se a viagem for de moto, o <a href="/post/melhores-barracas-para-motocamping/">comparativo de barracas para motocamping</a> já mostra como peso e volume fechado mudam a escolha do equipamento.`,
+  "energia-e-iluminacao": `Lanterna e energia são o detalhe que só se lembra quando falta: luz fraca na montagem noturna, celular morto na trilha, geladeira sem bateria no segundo dia. Esta categoria está em produção e vai reunir comparativos de lanternas (lumens, autonomia e resistência à água) e de energia portátil. Para energia de geladeira, o <a href="/post/melhores-geladeiras-portateis/">comparativo de geladeiras portáteis</a> já cobre bateria embutida, do veículo e externa. A régua da casa é a mesma: dado de ficha separado de relato de uso, sem promessa de desempenho universal.`,
+};
+
+const intro = introsPorSlug[categorySlug(category)];
 ---
 
 <BaseLayout title={category} description={`${description} Artigos no ${siteConfig.name} em ${category}.`} noindex={posts.length === 0}>
@@ -47,6 +61,8 @@ const description = categoryDescriptions[category];
           <span>{posts.length} {posts.length === 1 ? "artigo" : "artigos"}</span>
         </p>
       </header>
+
+      {intro && <p class="prose" set:html={intro} />}
 
       <div class="feed">
         {posts.map((post) => <PostCard post={post} />)}

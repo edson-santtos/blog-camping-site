@@ -301,3 +301,33 @@ const config = plataformaConfig[produto.plataforma];
     background: #b91c1c;
   }
 </style>
+
+<style>
+  .top-pick-image-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .top-pick-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    padding: 1rem;
+    box-sizing: border-box;
+    transition: transform 0.35s ease;
+  }
+  .top-pick-card:hover .top-pick-image,
+  .top-pick-card:focus-within .top-pick-image {
+    transform: scale(1.03);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .top-pick-image { transition: none; }
+    .top-pick-card:hover .top-pick-image,
+    .top-pick-card:focus-within .top-pick-image { transform: none; }
+  }
+</style>
