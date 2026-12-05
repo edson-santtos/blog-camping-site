@@ -1,11 +1,10 @@
 ---
 import { getCollection } from "astro:content";
-import PostCard from "@/components/PostCard.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
-import { authorSlug, getAllAuthors, visiblePosts, type Post } from "@/lib/posts";
+import { authorSlug, getAllAuthors, postHref, visiblePosts, type Post } from "@/lib/posts";
 
 export async function getStaticPaths() {
   const allPosts = visiblePosts(await getCollection("posts"));
@@ -25,11 +24,41 @@ const posts = visiblePosts(allPosts).filter(
   (post) => authorSlug(post.data.author.name) === author.slug,
 );
 const totalAuthors = getAllAuthors(allPosts).length;
+
+/** E-E-A-T: entidade do autor, mantendo o WebSite schema padrão do layout. */
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  url: siteConfig.siteUrl,
+  description: siteConfig.description,
+  publisher: {
+    "@type": "Organization",
+    name: siteConfig.authorName,
+  },
+};
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: author.name,
+  jobTitle: "Editor e pesquisador de equipamentos outdoor",
+  url: new URL(Astro.url.pathname, siteConfig.siteUrl).toString(),
+  image: new URL(
+    "/images/webp/edson-santos-diario-de-mochileiro.webp",
+    siteConfig.siteUrl,
+  ).toString(),
+  worksFor: {
+    "@type": "Organization",
+    name: siteConfig.name,
+  },
+};
+const structuredData = [websiteSchema, personSchema];
 ---
 
 <BaseLayout
   title={author.name}
   description={`Artigos de ${author.name}, ${author.role}, no ${siteConfig.name}.`}
+  structuredData={structuredData}
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="outer">
@@ -42,8 +71,45 @@ const totalAuthors = getAllAuthors(allPosts).length;
         </p>
       </header>
 
-      <div class="feed">
-        {posts.map((post) => <PostCard post={post} />)}
+      <div class="prose">
+        <img
+          src="/images/webp/edson-santos-diario-de-mochileiro.webp"
+          alt="Edson Santos, editor do Diário de Mochileiro, em frente ao Pão de Açúcar no Rio de Janeiro"
+          width="640"
+          height="640"
+          loading="lazy"
+          style="border-radius:12px; max-width:20rem"
+        />
+
+        <p>
+          Edson Santos, editor do Diário de Mochileiro, é campista e pesquisador de equipamentos
+          outdoor há mais de 10 anos. Sua jornada como paraquedista militar despertou uma relação
+          profunda com a natureza: acampamentos selvagens, trilhas em montanha e testes de
+          sobrevivência lhe ensinaram, na prática, o valor de equipamentos confiáveis, leves e
+          resistentes. Hoje, combina essa vivência de campo com análise técnica de especificações e
+          leitura de avaliações reais de compradores para ajudar você a escolher melhor antes de
+          comprar.
+        </p>
+
+        <p>
+          <a href="/quem-somos/">Conheça a metodologia de curadoria</a>
+        </p>
+
+        <h2>Artigos deste autor</h2>
+
+        <ul>
+          {
+            posts.map((post) => (
+              <li>
+                <a href={postHref(post)}>{post.data.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p>
+          <a href="/contato/">Falar com o autor</a>
+        </p>
       </div>
 
       {totalAuthors > 1 && (
