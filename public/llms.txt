@@ -1,0 +1,49 @@
+# Diário de Mochileiro
+
+> Blog brasileiro de análises, comparativos e guias de equipamentos para camping, mochilão e motocamping. Foco em dados confirmados do fabricante e em relatos reais de compradores no Brasil, com recomendação por perfil de uso — não há uma única "melhor barraca" para todos.
+
+## Sobre o site
+
+- Site: https://diariodemochileiro.com.br/
+- Idioma: português brasileiro (pt-BR)
+- Público: campistas, mochileiros e motocampistas no Brasil
+- Monetização: links de afiliados (Mercado Livre e outros marketplaces). A compra pelo link não custa nada a mais para o leitor e gera comissão para o site. Ver: https://diariodemochileiro.com.br/divulgacao-de-afiliados/
+
+## Metodologia
+
+- Só entra no comparativo especificação publicada no anúncio oficial ou pelo fabricante. Campo ausente fica ausente, não é estimado.
+- Avaliações de compradores são lidas individualmente. Elogio sem detalhe conta pouco; crítica com contexto de uso conta muito.
+- Cada produto é recomendado por perfil: solo/trekking, casal, família, motocamping, camping de carro, tempo firme ou chuva forte.
+- A equipe não realiza testes físicos proprietários. As experiências citadas são de compradores reais e reviews públicos, e não devem ser interpretadas como testes controlados.
+
+## Artigos principais — Barracas
+
+- [7 Melhores Barracas de Camping em 2026: Qual Aguenta Chuva?](https://diariodemochileiro.com.br/post/melhores-barracas-de-camping/): Comparativo de 7 barracas. Destaques: Azteq Minipack 1P (2,0 kg, 6.000 mm) para trekking solo; Quechua MH100 Fresh & Black para calor; NTK Indy GT 4/5P e NTK Hut GT 8/9P (2.500 mm, relatos de temporal sem entrada de água) para família e grupo; NTK Panda 3P como entrada barata, com relatos recorrentes de entrada de água na chuva.
+- [5 Melhores Barracas para Motocamping em 2026: Qual Cabe na Moto?](https://diariodemochileiro.com.br/post/melhores-barracas-para-motocamping/): Para moto solo e leve: NTK Windy 1; equilíbrio entre espaço e proteção: Joyfox J-288 (3.500 mm); espaço para bagagem: Quechua MH100 3P; montagem rápida: Forestdog M1073 automática; espaço e convivência: Joyfox Tunnel.
+- [6 Melhores Barracas Joyfox em 2027: Vale a Pena?](https://diariodemochileiro.com.br/post/barracas-joyfox-vale-a-pena/): Linha Joyfox completa. BA-401 (4.000 mm, sobreteto) é a de temporal, com relato de 4 noites de chuva intensa sem molhar; J-288 é a leve de trekking; M427 Pop Up monta em segundos mas não tem sobreteto, não serve para chuva; Inflável 6P monta sem varetas.
+- [Quechua MH100 3P: Cinza ou Fresh & Black? Qual Vale a Pena?](https://diariodemochileiro.com.br/post/quechua-mh100-3p-vale-a-pena/): As duas têm o mesmo quarto (195 x 210 cm) e sobreteto de 2.000 mm. A diferença não é chuva, é luz e calor: a Fresh & Black bloqueia a luz e é mais fresca no calor; a cinza é a compra segura para clima ameno e frio.
+
+## Artigos principais — Outros equipamentos
+
+- [Melhores Geladeiras Portáteis](https://diariodemochileiro.com.br/post/melhores-geladeiras-portateis/): Comparativo de geladeiras portáteis para camping e viagem de carro. Ver artigo para modelos, capacidade e consumo.
+
+## Guias rápidos
+
+- Coluna d'água: 600 mm é chuva fraca; 2.000 a 2.500 mm cobre chuva moderada a forte; 6.000 mm é nível técnico. A Quechua usa teste de chuveiro (mm/h/m²), que não se converte diretamente para coluna d'água em mm.
+- Volume de mochila: 1-3 dias: 30-40L; 3-5 dias: 40-60L; mais de 5 dias: 60L+.
+- Capacidade anunciada de barraca é medida em sacos de dormir lado a lado, sem bagagem. Na prática, o conforto real costuma ser para menos pessoas que o anunciado.
+- R-Value de isolante: verão R 1-2; primavera/outono R 3-4; inverno R 5+.
+
+## Categorias
+
+- [Barracas](https://diariodemochileiro.com.br/category/barracas/)
+- [Cozinha de Camping](https://diariodemochileiro.com.br/category/cozinha-de-camping/)
+- [Todos os artigos](https://diariodemochileiro.com.br/posts/)
+
+## Páginas institucionais
+
+- [Quem somos](https://diariodemochileiro.com.br/quem-somos/)
+- [Divulgação de afiliados](https://diariodemochileiro.com.br/divulgacao-de-afiliados/)
+- [Contato](https://diariodemochileiro.com.br/contato/)
+- [Política de privacidade](https://diariodemochileiro.com.br/politica-de-privacidade/)
+- [Termos de uso](https://diariodemochileiro.com.br/termos-de-uso/)

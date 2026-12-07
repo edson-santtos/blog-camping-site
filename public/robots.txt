@@ -1,0 +1,64 @@
+# Diário de Mochileiro — robots.txt
+# Colocar em: public/robots.txt  (Astro serve tudo de public/ na raiz)
+# Depois do deploy, testar em: https://diariodemochileiro.com.br/robots.txt
+
+# Regra geral: Google, Bing e buscadores podem indexar tudo
+User-agent: *
+Allow: /
+
+# --- Bots de BUSCA das IAs — PRECISAM estar liberados para o site ser citado ---
+# ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# ChatGPT / OpenAI (treino e leitura geral — liberar maximiza citação.
+# Se um dia quiser bloquear só treino, troque este bloco para Disallow: /,
+# mas mantenha OAI-SearchBot e ChatGPT-User em Allow)
+User-agent: GPTBot
+Allow: /
+
+# Claude / Anthropic — busca
+User-agent: Claude-Web
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Google Gemini / AI Overviews — busca usa o Googlebot (já liberado em *),
+# Google-Extended controla uso em IA. Liberar ajuda o Gemini a citar.
+User-agent: Google-Extended
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Apple Intelligence / Applebot
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Meta AI
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+# Microsoft Copilot / Bing — usa Bingbot (já liberado em *), mas deixar explícito não atrapalha
+User-agent: Bingbot
+Allow: /
+
+# --- Bloqueio apenas de scraper agressivo sem uso de busca ---
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://diariodemochileiro.com.br/sitemap.xml
