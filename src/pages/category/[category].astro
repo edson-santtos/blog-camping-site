@@ -62,7 +62,11 @@ const intro = introsPorSlug[categorySlug(category)];
         </p>
       </header>
 
-      {intro && <p class="prose" set:html={intro} />}
+      {intro && (
+        <div class="prose">
+          <p set:html={intro} />
+        </div>
+      )}
 
       <div class="feed">
         {posts.map((post) => <PostCard post={post} />)}
