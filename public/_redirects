@@ -8,3 +8,7 @@
 /privacy/  /politica-de-privacidade/  301
 /contact  /contato/  301
 /contact/  /contato/  301
+
+# /home era caminho alternativo da home.
+/home  /  301
+/home/  /  301

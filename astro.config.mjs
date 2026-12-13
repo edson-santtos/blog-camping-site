@@ -46,6 +46,10 @@ export default defineConfig({
         ![
           "/search/",
           "/author/",
+          "/contato/obrigado/",
+          "/rss/",
+          "/categories/",
+          "/posts/",
           "/category/dormir/",
           "/category/energia-e-iluminacao/",
           "/category/mochilas-e-transporte/",
