@@ -101,19 +101,16 @@ const structuredData = {
             <a href={categoryHref(data.category)} class="link-sweep post-meta__link">{data.category}</a>
           </span>
           <span class="post-meta__dates">
-            <span class="meta-accent"><time datetime={data.date.toISOString()}>{formatDate(data.date, "long")}</time></span>
+            <span class="meta-accent">Publicado em <time datetime={data.date.toISOString()}>{formatDate(data.date, "long")}</time></span>
+            {data.updatedDate && (
+              <span> · Atualizado em <time datetime={data.updatedDate.toISOString()}>{formatDate(data.updatedDate, "long")}</time></span>
+            )}
             <span>{readingLabel(post)}</span>
           </span>
         </p>
 
         <h1 class="article-title">{data.title}</h1>
         <p class="article-excerpt">{data.excerpt}</p>
-
-        {data.updatedDate && (
-          <p class="meta mt-5">
-            <span>Atualizado em <time datetime={data.updatedDate.toISOString()}>{formatDate(data.updatedDate)}</time></span>
-          </p>
-        )}
       </header>
 
       {data.cover && (
