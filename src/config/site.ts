@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: "Experiências reais de quem comprou. Análises para quem ainda vai escolher.",
   title: "Diário de Mochileiro - Equipamentos de Camping e Mochilão",
   description:
-    "Pesquisamos especificações, avaliações e experiências de quem já comprou para ajudar você a escolher barracas, mochilas, fogareiros e outros equipamentos para camping e mochilão.",
+    "Pesquisamos especificações e avaliações de quem já comprou para ajudar você a escolher barracas, mochilas e equipamentos de camping e mochilão.",
   siteUrl: "https://diariodemochileiro.com.br",
   authorName: "Diário de Mochileiro",
   email: "edson.rj76@gmail.com",
